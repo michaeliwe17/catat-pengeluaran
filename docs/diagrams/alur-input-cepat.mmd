@@ -1,0 +1,13 @@
+flowchart TB
+    A["Ketik di kolom bawah<br/>(boleh banyak baris)"] --> B["parseInputCepat()"]
+    B --> C{"Baris hanya<br/>'kemarin' / 'hari ini'?"}
+    C -- ya --> D["Ubah tanggal konteks<br/>untuk baris berikutnya"]
+    C -- tidak --> E["Ambil nominal di akhir baris<br/>25rb · 60500 · 1,5jt · 77.377"]
+    E --> F{"Kata awal = kategori?<br/>(barang, care, jajan, …)"}
+    F -- ya --> G["Pakai kategori itu,<br/>buang dari keterangan"]
+    F -- tidak --> H["Tebak dari kata kunci<br/>(kfc→Makan, parkir→Admin/Parkir)"]
+    G --> I["Pratinjau per baris"]
+    H --> I
+    I --> J{"Semua baris valid?"}
+    J -- tidak --> K["Ketuk baris → koreksi<br/>keterangan / kategori"] --> I
+    J -- ya --> L["Simpan semua<br/>(sumber = cepat)"]

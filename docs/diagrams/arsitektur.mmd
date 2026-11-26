@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph HP["HP Android (offline)"]
+        UI["UI Flutter<br/>Catatan · Laporan · Lainnya<br/>Form · Scan · Tinjau"]
+        ST["State Riverpod<br/>state.dart"]
+        CORE["Logika murni (core/)<br/>parser nominal · input cepat<br/>pecahan · pembagian diskon"]
+        REPO["Repository<br/>data/repository.dart"]
+        DB[("SQLite<br/>catatan_pengeluaran.db")]
+        KS[("Android Keystore<br/>API key")]
+        IO["CSV / Excel<br/>data/csv_excel.dart"]
+        FILES[("Folder aplikasi<br/>foto struk")]
+    end
+    AI["OpenRouter (ZDR: Fireworks/Together/DeepInfra)<br/>atau API DeepSeek langsung<br/>model DeepSeek Flash"]
+    SHARE["Menu Bagikan Android<br/>Drive · Gmail · dll."]
+    UI --> ST --> REPO --> DB
+    UI --> CORE
+    ST --> KS
+    UI -- "foto struk (hanya saat diproses)" --> AI
+    UI --> IO --> SHARE
+    UI --> FILES

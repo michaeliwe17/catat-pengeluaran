@@ -1,0 +1,26 @@
+erDiagram
+    KATEGORI ||--o{ PENGELUARAN : "dipakai oleh"
+    KATEGORI {
+        INTEGER id PK
+        TEXT nama UK "unik, tanpa beda huruf besar/kecil"
+        TEXT ikon "kunci ikon"
+        INTEGER warna "ARGB"
+        INTEGER urutan
+        INTEGER diarsipkan "0/1"
+        INTEGER bawaan "1 = Lainnya"
+    }
+    PENGELUARAN {
+        INTEGER id PK
+        TEXT tanggal "YYYY-MM-DD, <= hari ini"
+        INTEGER kategori_id FK
+        TEXT keterangan "1-100 karakter"
+        INTEGER jumlah "1 .. 1.000.000.000"
+        TEXT sumber "manual | cepat | struk | impor"
+        TEXT foto_struk "path lokal, opsional"
+        TEXT dibuat_pada
+        TEXT diubah_pada
+    }
+    PENGATURAN {
+        TEXT kunci PK "tema | jalur_ai"
+        TEXT nilai
+    }

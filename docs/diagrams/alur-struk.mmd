@@ -1,0 +1,23 @@
+sequenceDiagram
+    actor P as Pengguna
+    participant S as Scan struk
+    participant K as Keystore
+    participant AI as DeepSeek Flash
+    participant T as Tinjau struk
+    participant DB as SQLite
+    P->>S: Ambil foto / Galeri
+    S->>K: Baca API key jalur aktif
+    alt key kosong
+        S-->>P: "API key belum diisi"
+    else key ada
+        S->>AI: Foto JPEG (≤1600 px) + daftar kategori, response_format JSON
+        AI-->>S: {toko, tanggal, item[], diskon, pajak, total}
+        S->>S: Validasi (HasilStruk.dariJson)
+        S->>T: Hasil + path foto
+        P->>T: Periksa, ganti kategori, pilih 1 catatan / per item
+        opt selisih tak terjelaskan
+            T-->>P: Pilih TOTAL struk atau jumlah item
+        end
+        P->>T: Simpan
+        T->>DB: Insert (sumber = struk), diskon dibagi proporsional
+    end
